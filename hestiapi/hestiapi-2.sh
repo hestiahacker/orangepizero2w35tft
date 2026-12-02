@@ -50,6 +50,10 @@ apt install -y openjdk-21-jre-headless openhab openhab-addons
 # Install other software used by our configuration of OpenHAB
 apt install -y mosquitto mosquitto-clients python3 python3-smbus i2c-tools zip unzip curl wget iputils-ping sudo
 
+# Passwordless sudo for pi and openhab
+install -m 0440 -o root -g root "$script_dir/pi-nopasswd" /etc/sudoers.d/pi-nopasswd
+install -m 0440 -o root -g root "$script_dir/openhab-nopasswd" /etc/sudoers.d/openhab-nopasswd
+
 # And finally, dependencies of our local UI shown on the LCD
 apt install -y xinit xserver-xorg xserver-xorg-video-fbdev x11-xserver-utils matchbox-window-manager unclutter xwit fbset chromium net-tools wireless-tools lsb-release bc
 
