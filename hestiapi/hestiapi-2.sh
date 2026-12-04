@@ -79,6 +79,15 @@ cd  /home/pi/scripts/raspberry-pi-turnkey
 ./setup-turnkey.sh wlan0 --no-ap-scan
 cd ..
 
+# Set up nginx proxy to listen on port 80 and take people to the BasicUI
+apt install -y nginx
+# Get rid of the default site
+rm /etc/nginx/sites-enabled/*
+# Set up the proxy for our site
+install -m 0755 "$script_dir/nginx.conf" /etc/nginx/sites-available/basic_ui.conf
+ln -s ../sites-available/basic_ui.conf /etc/nginx/sites-enabled/basic_ui.conf
+# New configuration files will be loaded upon reboot
+
 # Cleanup and shut down
 if [ -f /home/pi/scripts/raspberry-pi-turnkey/ap_ssids.txt ]; then
 	shred /home/pi/scripts/raspberry-pi-turnkey/ap_ssids.txt
