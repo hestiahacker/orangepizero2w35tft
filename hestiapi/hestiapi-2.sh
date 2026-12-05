@@ -65,9 +65,6 @@ unzip -oq v5/hestia-openhab-v5.zip -d /tmp/hestia 'home/*' 'setup/*'
 /tmp/hestia/setup/install.sh
 systemctl enable openhab
 
-# Clean up the repos we're done with to save disk space
-rm -fR /root/orangepi-build /root/orangepizero2w35tft /root/hestia-touch-openhab
-
 # Extract the add-ons so we don't have to do it on first boot (which previously
 # caused a race condition).
 echo "Extracting OpenHAB add-ons"
@@ -84,6 +81,9 @@ rm /etc/nginx/sites-enabled/*
 install -m 0755 "$script_dir/nginx.conf" /etc/nginx/sites-available/basic_ui.conf
 ln -s ../sites-available/basic_ui.conf /etc/nginx/sites-enabled/basic_ui.conf
 # New configuration files will be loaded upon reboot
+
+# Clean up the repos we're done with to save disk space
+rm -fR /root/orangepi-build /root/orangepizero2w35tft /root/hestia-touch-openhab
 
 # Set up turnkey so people can set up their wifi. This must be the last thing
 # because it will start turnkey.service which will trigger a reboot and
