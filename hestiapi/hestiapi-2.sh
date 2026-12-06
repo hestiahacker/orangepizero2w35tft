@@ -81,8 +81,8 @@ rm /etc/nginx/sites-enabled/*
 install -m 0755 "$script_dir/nginx.conf" /etc/nginx/sites-available/basic_ui.conf
 ln -s ../sites-available/basic_ui.conf /etc/nginx/sites-enabled/basic_ui.conf
 # Make sure nginx will go away if hostapd is started
-install -d -m 0755 /etc/systemd/systemd/hostapd.service.d/
-install -m 0755 "$script_dir/hostapd-nginx-conflict.conf" /etc/systemd/systemd/hostapd.service.d/hostapd-nginx-conflict.conf
+install -d -m 0755 /etc/systemd/system/hostapd.service.d/
+install -m 0644 "$script_dir/hostapd-nginx-conflict.conf" /etc/systemd/system/hostapd.service.d/hostapd-nginx-conflict.conf
 # New configuration files will be loaded upon reboot
 
 # Clean up the repos we're done with to save disk space
