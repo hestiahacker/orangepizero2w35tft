@@ -9,8 +9,12 @@ set -eu
 # the X config.
 
 config=/etc/X11/xorg.conf.d/20-kiosk.conf
-target=$(readlink -e /dev/fb-lcd) || {
-    echo "/dev/fb-lcd is missing or broken" >&2
+if [ ! -e /dev/fb-lcd ]; then
+    echo "/dev/fb-lcd is missing (udev rule not applied?)" >&2
+    exit 1
+fi
+target=$(readlink -f /dev/fb-lcd) || {
+    echo "/dev/fb-lcd is broken/unresolvable" >&2
     exit 1
 }
 
