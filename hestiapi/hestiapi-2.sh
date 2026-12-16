@@ -85,6 +85,11 @@ install -d -m 0755 /etc/systemd/system/hostapd.service.d/
 install -m 0644 "$script_dir/hostapd-nginx-conflict.conf" /etc/systemd/system/hostapd.service.d/hostapd-nginx-conflict.conf
 # New configuration files will be loaded upon reboot
 
+# Ensure the scanned AP list is wiped on every graceful shutdown/reboot (privacy)
+install -m 0644 "$script_dir/shred-ap-ssids.service" /etc/systemd/system/shred-ap-ssids.service
+systemctl daemon-reload
+systemctl enable shred-ap-ssids.service
+
 # Clean up the repos we're done with to save disk space
 rm -fR /root/orangepi-build /root/orangepizero2w35tft /root/hestia-touch-openhab
 
@@ -100,9 +105,6 @@ cd  /home/pi/scripts/raspberry-pi-turnkey
 cd ..
 
 # Cleanup and shut down
-if [ -f /home/pi/scripts/raspberry-pi-turnkey/ap_ssids.txt ]; then
-	shred /home/pi/scripts/raspberry-pi-turnkey/ap_ssids.txt
-fi
 history -c
 
 # We shut down here so an image can be made of this SD card before its first boot

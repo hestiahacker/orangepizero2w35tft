@@ -1,0 +1,11 @@
+[Unit]
+Description=Shred cached Wi-Fi SSID scan list (privacy)
+DefaultDependencies=no
+Before=shutdown.target reboot.target halt.target poweroff.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'if [ -f /home/pi/scripts/raspberry-pi-turnkey/ap_ssids.txt ]; then shred -u /home/pi/scripts/raspberry-pi-turnkey/ap_ssids.txt; fi'
+
+[Install]
+WantedBy=halt.target reboot.target poweroff.target shutdown.target
