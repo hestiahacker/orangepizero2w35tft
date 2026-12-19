@@ -23,6 +23,24 @@ cp "$script_dir/99-framebuffer-lcd.rules" /etc/udev/rules.d/
 udevadm control --reload-rules
 udevadm trigger --subsystem-match=graphics
 
+# Self-heal: make sure the TFT DT overlay stays registered in the boot env.
+# This guards against armbianEnv.txt being regenerated/reset (which drops user_overlays).
+if [ -f "$script_dir/ensure-tft-overlay.sh" ] && [ -f "$script_dir/ensure-tft-overlay.service" ]; then
+	install -d -m 0755 /usr/local/share/hestiapi
+	if [ -f "$script_dir/../joyit35a-overlay.dts" ]; then
+		install -m 0644 "$script_dir/../joyit35a-overlay.dts" /usr/local/share/hestiapi/joyit35a-overlay.dts
+	fi
+	# If the dtbo was already compiled (by hestiapi-1), stash it for recovery.
+	if [ -f /boot/overlay-user/joyit35a-overlay.dtbo ]; then
+		install -m 0644 /boot/overlay-user/joyit35a-overlay.dtbo /usr/local/share/hestiapi/joyit35a-overlay.dtbo
+	fi
+	install -m 0755 "$script_dir/ensure-tft-overlay.sh" /usr/local/sbin/ensure-tft-overlay.sh
+	install -m 0644 "$script_dir/ensure-tft-overlay.service" /etc/systemd/system/ensure-tft-overlay.service
+	systemctl daemon-reload
+	systemctl enable ensure-tft-overlay.service || true
+	/usr/local/sbin/ensure-tft-overlay.sh || true
+fi
+
 # Configure X to start as a systemd service on boot
 require_file "$script_dir/20-kiosk.conf"
 require_file "$script_dir/xinitrc"

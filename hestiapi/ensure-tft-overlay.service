@@ -1,0 +1,14 @@
+[Unit]
+Description=Ensure TFT SPI overlay is registered in Armbian boot env
+DefaultDependencies=no
+After=local-fs.target
+Before=sysinit.target shutdown.target
+ConditionPathExists=/boot/armbianEnv.txt
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/ensure-tft-overlay.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=sysinit.target
